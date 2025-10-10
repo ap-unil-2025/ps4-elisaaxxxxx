@@ -4,24 +4,6 @@ Practice working with Python lists - creating, modifying, filtering, and transfo
 """
 
 
-def create_number_list(start, end):
-    """
-    Create a list of numbers from start to end (inclusive).
-
-    Args:
-        start (int): Starting number
-        end (int): Ending number
-
-    Returns:
-        list: List of numbers from start to end
-
-    Example:
-        >>> create_number_list(1, 5)
-        [1, 2, 3, 4, 5]
-    """
-    # TODO: Implement this function
-    # Hint: Use range() and convert to list
-    pass
 
 
 def filter_even_numbers(numbers):
@@ -42,6 +24,38 @@ def filter_even_numbers(numbers):
     # You can use a loop or list comprehension
     pass
 
+def create_number_list(start, end):
+    """
+    Create a list of integers from start to end (inclusive).
+    """
+    return list(range(start, end + 1))
+
+
+def filter_even_numbers(numbers):
+    """
+    Return a new list containing only the even numbers.
+
+    Args:
+        numbers (list): List of integers.
+
+    Returns:
+        list: List of even numbers only.
+    """
+    evens = []
+    for x in numbers:
+        if x % 2 == 0:
+            evens.append(x)
+    return evens
+
+
+if __name__ == "__main__":
+    # Test the functions manually
+    numbers = create_number_list(1, 10)
+    print("Original list:", numbers)
+
+    even_numbers = filter_even_numbers(numbers)
+    print("Even numbers:", even_numbers)
+
 
 def square_numbers(numbers):
     """
@@ -60,6 +74,15 @@ def square_numbers(numbers):
     # TODO: Implement this function
     # Hint: Try a list comprehension!
     pass
+
+def square_numbers(numbers):
+    """
+    Return a new list with each number squared.
+    """
+    squares = []              # <-- empty list, not [1]
+    for x in numbers:
+        squares.append(x * x)
+    return squares
 
 
 def find_max_min(numbers):
@@ -80,6 +103,13 @@ def find_max_min(numbers):
     # You can use max() and min() built-in functions
     pass
 
+def find_max_min(numbers):
+    """
+    Find the maximum and minimum values in a list.
+    """
+    max_value = max(numbers)
+    min_value = min(numbers)
+    return (max_value, min_value)
 
 def remove_duplicates(items):
     """
@@ -99,6 +129,16 @@ def remove_duplicates(items):
     # Hint: You can use a loop and check if item is already in result list
     # Or convert to set and back to list (but this doesn't preserve order)
     pass
+
+def remove_duplicates(items):
+    """
+    Remove duplicate items from a list while preserving order.
+    """
+    result = []
+    for item in items:
+        if item not in result:
+            result.append(item)
+    return result
 
 
 def merge_lists(list1, list2):
@@ -123,6 +163,23 @@ def merge_lists(list1, list2):
     # Hint: Use a loop with index, handle different lengths
     pass
 
+def merge_lists(list1, list2):
+    """
+    Merge two lists, alternating elements from each.
+    If one list is longer, append remaining elements.
+    """
+    merged = []
+    len1 = len(list1)
+    len2 = len(list2)
+    max_len = max(len1, len2)
+
+    for i in range(max_len):
+        if i < len1:
+            merged.append(list1[i])
+        if i < len2:
+            merged.append(list2[i])
+
+    return merged
 
 def list_statistics(numbers):
     """
@@ -145,6 +202,27 @@ def list_statistics(numbers):
     # Calculate and return a dictionary with the statistics
     pass
 
+def list_statistics(numbers):
+    """
+    Calculate statistics for a list of numbers.
+    """
+    if not numbers:
+        return None
+
+    total = sum(numbers)
+    count = len(numbers)
+    maximum = max(numbers)
+    minimum = min(numbers)
+    average = total / count
+
+    return {
+        'sum': total,
+        'average': average,
+        'count': count,
+        'max': maximum,
+        'min': minimum
+    }
+
 
 def chunk_list(items, chunk_size):
     """
@@ -165,6 +243,15 @@ def chunk_list(items, chunk_size):
     # Hint: Use list slicing in a loop
     pass
 
+def chunk_list(items, chunk_size):
+    """
+    Split a list into chunks of specified size.
+    """
+    chunks = []
+    for i in range(0, len(items), chunk_size):
+        chunk = items[i:i + chunk_size]   # take a slice from i to i+chunk_size
+        chunks.append(chunk)
+    return chunks
 
 # Test cases
 if __name__ == "__main__":
